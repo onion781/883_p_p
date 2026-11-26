@@ -5,6 +5,8 @@ import streamlit as st
 from core.campus_qa import answer_question, get_api_key, load_messages, save_turn
 from core.database import init_db
 
+from core.auth import require_login
+require_login()
 
 SESSION_KEY = "campus_qa_session_id"
 PENDING_KEY = "campus_qa_pending_question"

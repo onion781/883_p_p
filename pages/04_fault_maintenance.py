@@ -2,6 +2,8 @@ from datetime import datetime, timedelta, timezone
 
 import streamlit as st
 
+from core.auth import require_login
+require_login()
 
 FAULT_TYPES = {
     "Electrical": ["Power outage", "Broken outlet", "Lighting fault", "Damaged light cover"],

@@ -65,41 +65,41 @@ def assess_academic_risk(
 
     factors = [
         (
-            "早期平均成绩低于50分。"
+            "Early average score is below 50."
             if avg_score < 50
-            else "早期平均成绩处于可接受范围。"
+            else "Early average score is within an acceptable range."
         ),
         (
-            "作业提交率需要关注。"
+            "Assignment submission rate needs attention."
             if submission_rate < 0.7
-            else "作业提交情况较稳定。"
+            else "Assignment submission is relatively stable."
         ),
         (
-            "出勤率低于75%，已增加透明规则修正。"
+            "Attendance rate is below 75%; a transparent rule-based adjustment has been applied."
             if attendance_rate < 75
-            else "出勤率未触发额外风险修正。"
+            else "Attendance rate did not trigger an additional risk adjustment."
         ),
         (
-            "学习平台活跃天数较少。"
+            "The number of active days on the learning platform is low."
             if active_days < 12
-            else "学习平台活跃天数处于预期范围。"
+            else "The number of active days on the learning platform is within the expected range."
         ),
     ]
 
     if risk_band == "high":
         recommendation = (
-            "建议在五个工作日内安排导师沟通，"
-            "并与学生商定学习改进计划。"
+            "It is recommended to arrange a mentor meeting within five working days "
+            "and agree on a learning improvement plan with the student."
         )
     elif risk_band == "medium":
         recommendation = (
-            "建议发送支持性提醒，"
-            "下周复查作业提交和学习参与情况。"
+            "It is recommended to send a supportive reminder "
+            "and review assignment submission and learning engagement next week."
         )
     else:
         recommendation = (
-            "继续常规观察，"
-            "当前原型没有提示紧急干预。"
+            "Continue routine observation; "
+            "the current prototype does not indicate an urgent need for intervention."
         )
 
     return {

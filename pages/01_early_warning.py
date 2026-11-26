@@ -7,6 +7,9 @@ import streamlit as st
 from core.database import get_connection, init_db
 from services.prediction import assess_academic_risk
 
+from core.auth import require_roles
+
+
 
 ROOT = Path(__file__).resolve().parent.parent
 METRICS_PATH = (
@@ -14,7 +17,7 @@ METRICS_PATH = (
 )
 
 init_db()
-
+require_roles("staff", "admin")
 st.title("Academic Warning")
 st.caption("Learning Support | Owner: Huang")
 

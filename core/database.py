@@ -122,6 +122,17 @@ CREATE TABLE IF NOT EXISTS document_reviews (
     FOREIGN KEY (application_id) REFERENCES applications(id)
 );
 
+CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    role TEXT NOT NULL CHECK (
+        role IN ('student', 'staff', 'admin')
+    ),
+    display_name TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
 INSERT OR IGNORE INTO rooms
     (code, name, building, capacity, equipment)
 VALUES
@@ -153,4 +164,4 @@ def init_db():
 
 if __name__ == "__main__":
     init_db()
-    print(f"Dastreamlit run app.pytabase initialized: {DB_PATH}")
+    print(f"Database initialized: {DB_PATH}")

@@ -2,6 +2,8 @@ from datetime import time
 
 import streamlit as st
 
+from core.auth import require_login
+require_login()
 
 st.title("Room Booking")
 st.caption("Facilities Services | Maintainer: Yang")

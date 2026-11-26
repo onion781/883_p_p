@@ -1,5 +1,12 @@
 import streamlit as st
 
+from core.auth import (
+    ROLE_LABELS,
+    ensure_seed_users,
+    current_user,
+    render_login_form,
+    render_user_panel,
+)
 from core.database import init_db
 
 
@@ -13,9 +20,27 @@ init_db()
 st.title("SmartCampus System")
 st.caption("CSIT883 System Analysis and Project Management | Group G17")
 
-st.write(
-    "This system is oriented towards the GlobalConnect University."
-    "including three subsystems: Learning Support, Facility Services, and Administrative Services."
+
+
+ensure_seed_users()
+
+user = current_user()
+
+if user is None:
+    st.write(
+        "This system is oriented towards the GlobalConnect University, "
+        "including three subsystems: Learning Support, Facility Services, "
+        "and Administrative Services."
+    )
+    st.write("Please sign in to access the six functional pages.")
+    render_login_form()
+    st.stop()
+
+render_user_panel()
+
+st.success(
+    f"Welcome, {user['display_name']} "
+    f"({ROLE_LABELS.get(user['role'], user['role'])})."
 )
 
 st.divider()
