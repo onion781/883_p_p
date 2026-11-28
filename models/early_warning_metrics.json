@@ -4,11 +4,35 @@
   "license": "CC BY 4.0",
   "cutoff_day": 60,
   "samples": 32593,
-  "train_samples": 25942,
+  "train_samples": 19167,
+  "valid_samples": 6775,
   "test_samples": 6651,
-  "roc_auc": 0.7785,
-  "accuracy": 0.6934,
-  "precision": 0.7597,
-  "recall": 0.564,
-  "f1": 0.6474
+  "features": [
+    "avg_score",
+    "submission_rate",
+    "log_total_clicks",
+    "active_days",
+    "log_quiz_clicks",
+    "quiz_share",
+    "clicks_per_active_day",
+    "score_x_submission"
+  ],
+  "model_name": "hist_gradient_boosting",
+  "model_comparison": {
+    "logistic_regression": 0.8493,
+    "hist_gradient_boosting": 0.8589
+  },
+  "threshold": 0.22,
+  "roc_auc": 0.7999,
+  "accuracy": 0.6542,
+  "precision": 0.6003,
+  "recall": 0.919,
+  "f1": 0.7262,
+  "f2": 0.8307,
+  "confusion_matrix": {
+    "tn": 1301,
+    "fp": 2031,
+    "fn": 269,
+    "tp": 3050
+  }
 }

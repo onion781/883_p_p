@@ -5,10 +5,13 @@ import sys
 import joblib
 import numpy as np
 import pandas as pd
+from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score,
+    confusion_matrix,
     f1_score,
+    fbeta_score,
     precision_score,
     recall_score,
     roc_auc_score,
@@ -16,6 +19,7 @@ from sklearn.metrics import (
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
+from sklearn.utils.class_weight import compute_sample_weight
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,9 +36,83 @@ FEATURES = [
     "log_total_clicks",
     "active_days",
     "log_quiz_clicks",
+    "quiz_share",
+    "clicks_per_active_day",
+    "score_x_submission",
 ]
 KEYS = ["code_module", "code_presentation", "id_student"]
 
+
+def add_derived_features(data):
+    """Compute model features from raw aggregates (sync with prediction.py)."""
+    data["log_total_clicks"] = np.log1p(data["total_clicks"])
+    data["log_quiz_clicks"] = np.log1p(data["quiz_clicks"])
+    data["quiz_share"] = (
+        data["quiz_clicks"] / (data["total_clicks"] + 1)
+    )
+    data["clicks_per_active_day"] = (
+        data["total_clicks"] / (data["active_days"] + 1)
+    )
+    data["score_x_submission"] = (
+        data["avg_score"] * data["submission_rate"]
+    )
+    return data
+
+
+def build_candidates():
+    return {
+        "logistic_regression": Pipeline(
+            [
+                ("scaler", StandardScaler()),
+                (
+                    "classifier",
+                    LogisticRegression(
+                        class_weight="balanced",
+                        max_iter=2000,
+                        random_state=42,
+                    ),
+                ),
+            ]
+        ),
+        "hist_gradient_boosting": Pipeline(
+            [
+                (
+                    "classifier",
+                    HistGradientBoostingClassifier(
+                        max_iter=400,
+                        learning_rate=0.08,
+                        max_leaf_nodes=31,
+                        l2_regularization=1.0,
+                        random_state=42,
+                    ),
+                ),
+            ]
+        ),
+    }
+
+
+def tune_threshold(y_true, probabilities):
+    """Pick the threshold that maximises F2 (recall-oriented)."""
+    best_threshold, best_f2 = 0.5, -1.0
+
+    for threshold in np.linspace(0.05, 0.95, 181):
+        predictions = (probabilities >= threshold).astype(int)
+        score = fbeta_score(y_true, predictions, beta=2)
+        if score > best_f2:
+            best_threshold, best_f2 = float(threshold), float(score)
+
+    return best_threshold, best_f2
+
+
+def grouped_split(data, test_size, seed):
+    splitter = GroupShuffleSplit(
+        n_splits=1, test_size=test_size, random_state=seed
+    )
+    groups = (
+        data["code_module"] + "-" + data["code_presentation"]
+    ).to_numpy()
+    first, second = next(splitter.split(data, data["at_risk"], groups))
+    return first, second
 
 def main():
     required_files = [
@@ -195,12 +273,8 @@ def main():
 
     data[fill_columns] = data[fill_columns].fillna(0)
 
-    data["log_total_clicks"] = np.log1p(
-        data["total_clicks"]
-    )
-    data["log_quiz_clicks"] = np.log1p(
-        data["quiz_clicks"]
-    )
+
+
 
     data = data.loc[
         data["final_result"].isin(
@@ -211,50 +285,60 @@ def main():
     data["at_risk"] = data["final_result"].isin(
         ["Fail", "Withdrawn"]
     ).astype(int)
+    data = add_derived_features(data)
+
+    # Grouped hold-out: test set for reporting, validation set for
+    # model selection and threshold tuning (no leakage into test).
+    train_valid_index, test_index = grouped_split(data, 0.25, 42)
+    train_index, valid_index = grouped_split(
+        data.iloc[train_valid_index], 0.2, 42
+    )
+    train_index = train_valid_index[train_index]
+    valid_index = train_valid_index[valid_index]
 
     X = data[FEATURES]
     y = data["at_risk"]
 
-    groups = (
-        data["code_module"]
-        + "-"
-        + data["code_presentation"]
-    ).to_numpy()
+    X_train, y_train = X.iloc[train_index], y.iloc[train_index]
+    X_valid, y_valid = X.iloc[valid_index], y.iloc[valid_index]
+    X_test, y_test = X.iloc[test_index], y.iloc[test_index]
 
-    splitter = GroupShuffleSplit(
-        n_splits=1,
-        test_size=0.25,
-        random_state=42,
-    )
+    candidates = build_candidates()
+    sample_weight = compute_sample_weight("balanced", y_train)
 
-    train_index, test_index = next(
-        splitter.split(X, y, groups)
-    )
+    validation_auc = {}
+    fitted = {}
 
-    X_train = X.iloc[train_index]
-    X_test = X.iloc[test_index]
-    y_train = y.iloc[train_index]
-    y_test = y.iloc[test_index]
+    for name, pipeline in candidates.items():
+        print(f"Training {name}...")
 
-    pipeline = Pipeline(
-        [
-            ("scaler", StandardScaler()),
-            (
-                "classifier",
-                LogisticRegression(
-                    class_weight="balanced",
-                    max_iter=2000,
-                    random_state=42,
-                ),
-            ),
-        ]
-    )
+        if name == "hist_gradient_boosting":
+            pipeline.fit(
+                X_train, y_train,
+                classifier__sample_weight=sample_weight,
+            )
+        else:
+            pipeline.fit(X_train, y_train)
 
-    print("Training logistic regression...")
-    pipeline.fit(X_train, y_train)
+        valid_probabilities = pipeline.predict_proba(X_valid)[:, 1]
+        validation_auc[name] = round(
+            float(roc_auc_score(y_valid, valid_probabilities)), 4
+        )
+        fitted[name] = pipeline
+        print(f"{name} validation ROC-AUC: {validation_auc[name]}")
+
+    model_name = max(validation_auc, key=validation_auc.get)
+    pipeline = fitted[model_name]
+    print(f"Selected model: {model_name}")
+
+    valid_probabilities = pipeline.predict_proba(X_valid)[:, 1]
+    threshold, valid_f2 = tune_threshold(y_valid, valid_probabilities)
+    print(f"Tuned threshold: {threshold:.2f} (validation F2 {valid_f2:.4f})")
 
     probabilities = pipeline.predict_proba(X_test)[:, 1]
-    predictions = (probabilities >= 0.5).astype(int)
+    predictions = (probabilities >= threshold).astype(int)
+
+    tn, fp, fn, tp = confusion_matrix(y_test, predictions).ravel()
 
     metrics = {
         "dataset": "Open University Learning Analytics Dataset",
@@ -263,27 +347,32 @@ def main():
         "cutoff_day": CUTOFF,
         "samples": int(len(data)),
         "train_samples": int(len(train_index)),
+        "valid_samples": int(len(valid_index)),
         "test_samples": int(len(test_index)),
+        "features": FEATURES,
+        "model_name": model_name,
+        "model_comparison": validation_auc,
+        "threshold": round(threshold, 2),
         "roc_auc": round(
-            float(roc_auc_score(y_test, probabilities)),
-            4,
+            float(roc_auc_score(y_test, probabilities)), 4
         ),
         "accuracy": round(
-            float(accuracy_score(y_test, predictions)),
-            4,
+            float(accuracy_score(y_test, predictions)), 4
         ),
         "precision": round(
-            float(precision_score(y_test, predictions)),
-            4,
+            float(precision_score(y_test, predictions)), 4
         ),
         "recall": round(
-            float(recall_score(y_test, predictions)),
-            4,
+            float(recall_score(y_test, predictions)), 4
         ),
-        "f1": round(
-            float(f1_score(y_test, predictions)),
-            4,
+        "f1": round(float(f1_score(y_test, predictions)), 4),
+        "f2": round(
+            float(fbeta_score(y_test, predictions, beta=2)), 4
         ),
+        "confusion_matrix": {
+            "tn": int(tn), "fp": int(fp),
+            "fn": int(fn), "tp": int(tp),
+        },
     }
 
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
@@ -293,6 +382,8 @@ def main():
             "pipeline": pipeline,
             "features": FEATURES,
             "cutoff_day": CUTOFF,
+            "threshold": round(threshold, 2),
+            "model_name": model_name,
         },
         MODEL_DIR / "early_warning.joblib",
     )

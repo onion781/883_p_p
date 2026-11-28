@@ -196,8 +196,8 @@ if "latest_warning_result" in st.session_state:
     )
 
     col2.metric(
-        "Attendance Rule Adjustment",
-        f"+{result['attendance_penalty']:.1%}",
+        "Rule-Based Adjustment",
+        f"+{result['rule_adjustment']:.1%}",
     )
 
     col3.metric(
@@ -219,13 +219,163 @@ if "latest_warning_result" in st.session_state:
         st.warning(f"Risk Level: {band_text}")
     else:
         st.success(f"Risk Level: {band_text}")
+    st.caption(
+        f"Model: {result['model_name']} | "
+        f"Decision threshold: {result['threshold']:.2f}"
+    )
 
+    if result["safety_net"]:
+        st.warning(
+            "Safety-net rule triggered: a critical indicator overrides "
+            "the model output, so the risk level was escalated."
+        )
     st.write("**Recommended Actions:**")
     st.write(result["recommendation"])
 
     st.write("**Risk Explanation:**")
     for factor in result["factors"]:
         st.write(f"- {factor}")
+
+st.divider()
+st.subheader("Batch Assessment from Excel")
+
+BATCH_COLUMNS = [
+    "student_id",
+    "attendance_rate",
+    "avg_score",
+    "submission_rate",
+    "total_clicks",
+    "active_days",
+    "quiz_clicks",
+]
+
+st.caption(
+    "Upload an .xlsx or .csv file with one row per student. "
+    "Required columns: " + ", ".join(BATCH_COLUMNS)
+)
+
+template_csv = pd.DataFrame(columns=BATCH_COLUMNS).to_csv(index=False)
+st.download_button(
+    "Download column template (CSV)",
+    template_csv,
+    "batch_template.csv",
+    "text/csv",
+)
+
+uploaded_file = st.file_uploader(
+    "Batch student data",
+    type=["xlsx", "csv"],
+)
+
+if uploaded_file is not None:
+    try:
+        if uploaded_file.name.lower().endswith(".csv"):
+            batch = pd.read_csv(uploaded_file)
+        else:
+            batch = pd.read_excel(uploaded_file)
+    except Exception as error:
+        st.error(f"Could not read the file: {error}")
+        batch = None
+
+    if batch is not None:
+        missing = [c for c in BATCH_COLUMNS if c not in batch.columns]
+
+        if missing:
+            st.error("Missing columns: " + ", ".join(missing))
+        else:
+            st.write(f"Loaded {len(batch)} students. Preview:")
+            st.dataframe(batch.head(), use_container_width=True, hide_index=True)
+
+            if st.button("Run Batch Assessment"):
+                results = []
+                errors = []
+                progress = st.progress(0, text="Assessing students...")
+
+                for position, (_, row) in enumerate(
+                    batch.iterrows(), start=1
+                ):
+                    progress.progress(
+                        position / len(batch),
+                        text=f"Assessing {position} / {len(batch)}",
+                    )
+                    try:
+                        student_ref = str(row["student_id"]).strip()
+                        if len(student_ref) < 3:
+                            raise ValueError("student_id too short")
+
+                        inputs = {
+                            "attendance_rate": float(row["attendance_rate"]),
+                            "avg_score": float(row["avg_score"]),
+                            "submission_rate": float(row["submission_rate"]),
+                            "total_clicks": int(row["total_clicks"]),
+                            "active_days": int(row["active_days"]),
+                            "quiz_clicks": int(row["quiz_clicks"]),
+                        }
+
+                        result = assess_academic_risk(**inputs)
+                        save_alert(student_ref, inputs, result)
+
+                        results.append(
+                            {
+                                "Student ID": student_ref,
+                                "Model Probability": result["model_probability"],
+                                "Risk Score": result["risk_score"],
+                                "Risk Band": result["risk_band"],
+                                "Safety Net": (
+                                    "Yes" if result["safety_net"] else ""
+                                ),
+                                "Recommendation": result["recommendation"],
+                            }
+                        )
+                    except Exception as error:
+                        errors.append(f"Row {position}: {error}")
+
+                progress.empty()
+
+                if results:
+                    result_df = pd.DataFrame(results)
+
+                    counts = result_df["Risk Band"].value_counts()
+                    col1, col2, col3 = st.columns(3)
+                    col1.metric("High Risk", int(counts.get("high", 0)))
+                    col2.metric("Medium Risk", int(counts.get("medium", 0)))
+                    col3.metric("Low Risk", int(counts.get("low", 0)))
+
+                    display_df = result_df.copy()
+                    display_df = None
+                    display_df = result_df.copy()
+                    display_df["Model Probability"] = display_df[
+                        "Model Probability"
+                    ].map(lambda v: f"{v:.1%}")
+                    display_df["Risk Score"] = display_df[
+                        "Risk Score"
+                    ].map(lambda v: f"{v:.1%}")
+                    display_df["Risk Band"] = display_df["Risk Band"].map(
+                        {
+                            "low": "Low Risk",
+                            "medium": "Medium Risk",
+                            "high": "High Risk",
+                        }
+                    )
+
+                    st.dataframe(
+                        display_df,
+                        use_container_width=True,
+                        hide_index=True,
+                    )
+
+                    st.download_button(
+                        "Download results (CSV)",
+                        result_df.to_csv(index=False).encode("utf-8-sig"),
+                        "batch_risk_results.csv",
+                        "text/csv",
+                    )
+
+                if errors:
+                    st.warning(
+                        "Some rows were skipped:\n" + "\n".join(errors[:10])
+                    )
+
 
 st.divider()
 st.subheader("Model Test Information")
@@ -257,9 +407,31 @@ if METRICS_PATH.exists():
         metrics["test_samples"],
     )
 
-    st.caption(
-        "The metrics above describe only the OULAD test set."
+    col1, col2, col3 = st.columns(3)
 
+    col1.metric("Deployed Model", metrics.get("model_name", "logistic_regression"))
+    col2.metric("Decision Threshold", f"{metrics.get('threshold', 0.5):.2f}")
+    col3.metric("F1", f"{metrics.get('f1', 0):.4f}")
+
+    comparison = metrics.get("model_comparison")
+    if comparison:
+        st.write("**Model Selection (validation ROC-AUC):**")
+        st.dataframe(
+            pd.DataFrame(
+                [
+                    {"Model": name, "Validation ROC-AUC": f"{score:.4f}"}
+                    for name, score in comparison.items()
+                ]
+            ),
+            use_container_width=True,
+            hide_index=True,
+        )
+
+    st.caption(
+        "The metrics above describe only the OULAD test set. "
+        "The deployed model is selected by validation ROC-AUC, and the "
+        "decision threshold is tuned on the validation split to favour "
+        "recall (F2), so more at-risk students are identified."
     )
 else:
     st.info("Test metrics will appear here after the model is trained.")
