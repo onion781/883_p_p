@@ -94,7 +94,7 @@ def load_recent_alerts():
 with st.form("early_warning_form"):
     student_ref = st.text_input(
         "Student ID",
-        value="GCU-DEMO-01",
+        value="2026001",
         max_chars=40,
     )
 
@@ -299,7 +299,11 @@ if uploaded_file is not None:
                         text=f"Assessing {position} / {len(batch)}",
                     )
                     try:
-                        student_ref = str(row["student_id"]).strip()
+                        raw_id = row["student_id"]
+                        if isinstance(raw_id, float) and raw_id.is_integer():
+                            raw_id = int(raw_id)
+                        student_ref = str(raw_id).strip()
+
                         if len(student_ref) < 3:
                             raise ValueError("student_id too short")
 
