@@ -134,7 +134,6 @@ else:
             UPDATE applications SET status=?, updated_at=CURRENT_TIMESTAMP WHERE id=?
             ''', (target_status, item["id"]))
 
-            # ✅ 关键判断：只有needs_review才写入document_reviews，issued跳过，避开CHECK约束！
             if target_status == "needs_review":
                 conn2.execute('''
                 INSERT OR REPLACE INTO document_reviews (application_id, review_status, review_reasons)
