@@ -42,8 +42,6 @@ def init_extra_tables():
     conn.close()
 
 init_extra_tables()
-# =============================================================
-
 
 def auto_check(document_type, applicant_name, email):
     errors = []
@@ -53,7 +51,7 @@ def auto_check(document_type, applicant_name, email):
     if len(applicant_name.strip()) < 2:
         errors.append("Applicant name cannot be empty")
 
-    # RFC标准邮箱格式校验；check_deliverability=False 不做DNS网络查询，避免页面卡顿
+    # RFC标准邮箱格式校验；check_deliverability=False
     try:
         validate_email(email.strip(), check_deliverability=False)
     except EmailNotValidError as e:

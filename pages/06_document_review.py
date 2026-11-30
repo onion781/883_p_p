@@ -129,7 +129,7 @@ else:
                 target_status = "needs_review"
 
             conn2 = get_db_conn()
-            # 更新主申请表（不管是needs_review还是issued，都会更新）
+            # 更新主申请表
             conn2.execute('''
             UPDATE applications SET status=?, updated_at=CURRENT_TIMESTAMP WHERE id=?
             ''', (target_status, item["id"]))
