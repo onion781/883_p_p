@@ -1,0 +1,204 @@
+[
+  {
+    "name": "Course code",
+    "question": "What is the assessment for GCU101?",
+    "expected_source": "GCU Demo Course Catalogue",
+    "expected_text": "45%"
+  },
+  {
+    "name": "Spaced course code",
+    "question": "What is the assessment for GCU 201?",
+    "expected_source": "GCU Demo Course Catalogue",
+    "expected_text": "no final exam"
+  },
+  {
+    "name": "Course name",
+    "question": "Tell me about Academic Communication.",
+    "expected_source": "GCU Demo Course Catalogue",
+    "expected_text": "GCU102"
+  },
+  {
+    "name": "New course",
+    "question": "What are the prerequisites for GCU202?",
+    "expected_source": "GCU Demo Course Catalogue",
+    "expected_text": "GCU103"
+  },
+  {
+    "name": "Course catalogue",
+    "question": "What courses are available in the course catalogue?",
+    "expected_source": "GCU Demo Course Catalogue",
+    "expected_text": "GCU203"
+  },
+  {
+    "name": "Enrolment",
+    "question": "How do I enrol in a course?",
+    "expected_source": "GCU Demo Enrolment Guide",
+    "expected_text": "Enrolled"
+  },
+  {
+    "name": "Waitlist",
+    "question": "What if the class is full?",
+    "expected_source": "GCU Demo Enrolment Guide",
+    "expected_text": "Waitlisted"
+  },
+  {
+    "name": "Resources",
+    "question": "Where can I find lecture recordings?",
+    "expected_source": "GCU Demo Learning Resources Guide",
+    "expected_text": "Recordings"
+  },
+  {
+    "name": "Resources paraphrase",
+    "question": "I missed the lecture. Can I watch it again?",
+    "expected_source": "GCU Demo Learning Resources Guide",
+    "expected_text": "Recordings"
+  },
+  {
+    "name": "Room booking",
+    "question": "How do I book a classroom?",
+    "expected_source": "SmartCampus Room Booking Guide",
+    "expected_text": "My Bookings"
+  },
+  {
+    "name": "Room paraphrase",
+    "question": "I need a room for group study.",
+    "expected_source": "SmartCampus Room Booking Guide",
+    "expected_text": "My Bookings"
+  },
+  {
+    "name": "Room cancellation",
+    "question": "How do I cancel my booking?",
+    "expected_source": "SmartCampus Room Booking Guide",
+    "expected_text": "Cancel Booking"
+  },
+  {
+    "name": "Fault reporting",
+    "question": "How do I report broken equipment?",
+    "expected_source": "SmartCampus Fault Reporting Guide",
+    "expected_text": "Submit Report"
+  },
+  {
+    "name": "Fault paraphrase",
+    "question": "The projector is broken.",
+    "expected_source": "SmartCampus Fault Reporting Guide",
+    "expected_text": "My Reports"
+  },
+  {
+    "name": "Transcript",
+    "question": "How do I apply for a transcript?",
+    "expected_source": "SmartCampus Document Application Guide",
+    "expected_text": "Academic Transcript"
+  },
+  {
+    "name": "Document paraphrase",
+    "question": "I need proof that I am enrolled.",
+    "expected_source": "SmartCampus Document Application Guide",
+    "expected_text": "Enrolment Certificate"
+  },
+  {
+    "name": "Application status",
+    "question": "Where can I check my application status?",
+    "expected_source": "SmartCampus Document Application Guide",
+    "expected_text": "My Application Records"
+  },
+  {
+    "name": "Exam preparation",
+    "question": "How can I prepare for an exam?",
+    "expected_source": "General Study Guidance",
+    "expected_text": "practice questions"
+  },
+  {
+    "name": "Planning",
+    "question": "I have three deadlines this week. How should I plan?",
+    "expected_source": "General Study Guidance",
+    "expected_text": "deadlines"
+  },
+  {
+    "name": "Writing",
+    "question": "How do I structure an essay?",
+    "expected_source": "General Study Guidance",
+    "expected_text": "outline"
+  },
+  {
+    "name": "Referencing",
+    "question": "How can I avoid plagiarism?",
+    "expected_source": "General Study Guidance",
+    "expected_text": "Cite"
+  },
+  {
+    "name": "Group work",
+    "question": "How should we divide work in a group project?",
+    "expected_source": "General Study Guidance",
+    "expected_text": "owner"
+  },
+  {
+    "name": "Note taking",
+    "question": "How do I take notes?",
+    "expected_source": "General Study Guidance",
+    "expected_text": "main ideas"
+  },
+  {
+    "name": "Clarification",
+    "question": "What is the assessment?",
+    "expected_source": null,
+    "expected_text": "Which course"
+  },
+  {
+    "name": "Unknown course",
+    "question": "What is the assessment for GCU999?",
+    "expected_source": null,
+    "expected_text": "no information about GCU999"
+  },
+  {
+    "name": "Unavailable fact",
+    "question": "When is the GCU101 exam?",
+    "expected_source": "GCU Demo Course Catalogue",
+    "expected_text": "do not provide"
+  },
+  {
+    "name": "Off topic",
+    "question": "What is tomorrow's weather?",
+    "expected_source": null,
+    "expected_text": "no information on that topic"
+  },
+  {
+    "name": "Course follow-up",
+    "question": "What about the final exam?",
+    "history": [
+      {
+        "role": "user",
+        "content": "GCU101 assessment"
+      },
+      {
+        "role": "assistant",
+        "content": "GCU101 assessment information."
+      }
+    ],
+    "expected_source": "GCU Demo Course Catalogue",
+    "expected_text": "45%"
+  },
+  {
+    "name": "Course switch",
+    "question": "What about the exam?",
+    "history": [
+      {
+        "role": "user",
+        "content": "GCU101 assessment"
+      },
+      {
+        "role": "assistant",
+        "content": "GCU101 information."
+      },
+      {
+        "role": "user",
+        "content": "Now tell me about GCU201"
+      },
+      {
+        "role": "assistant",
+        "content": "GCU201 information."
+      }
+    ],
+    "expected_source": "GCU Demo Course Catalogue",
+    "expected_text": "no final exam"
+  }
+]

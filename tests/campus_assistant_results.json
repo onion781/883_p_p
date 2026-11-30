@@ -1,0 +1,471 @@
+{
+  "evaluated_at_utc": "2026-11-30T13:20:21.601140+00:00",
+  "scope": "Fixed local retrieval and rule checks. No DeepSeek calls.",
+  "limitations": [
+    "Cases are developer-authored and include examples used during development.",
+    "Pass rate measures reference selection and expected text, not model answer quality.",
+    "Local elapsed time excludes network and model response latency."
+  ],
+  "cases": 29,
+  "passed": 29,
+  "pass_rate": 1.0,
+  "results": [
+    {
+      "name": "Course code",
+      "question": "What is the assessment for GCU101?",
+      "expected_source": "GCU Demo Course Catalogue",
+      "expected_text": "45%",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [
+        "GCU Demo Course Catalogue"
+      ],
+      "actual_answer": "GCU101: Introduction to Data Analytics. Learn how to clean tabular data, calculate summary statistics and create basic charts. No prerequisites. Assessment: weekly quizzes 20%, data analysis project 35%, final exam 45%.",
+      "mode": "fallback",
+      "elapsed_ms": 22.752
+    },
+    {
+      "name": "Spaced course code",
+      "question": "What is the assessment for GCU 201?",
+      "expected_source": "GCU Demo Course Catalogue",
+      "expected_text": "no final exam",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [
+        "GCU Demo Course Catalogue"
+      ],
+      "actual_answer": "GCU201: Applied Data Visualisation. Learn to select charts, design dashboards and explain findings. Prerequisite: completion of GCU101. Assessment: dashboard exercises 25%, interactive dashboard project 45%, final portfolio 30%. There is no final exam.",
+      "mode": "fallback",
+      "elapsed_ms": 1.393
+    },
+    {
+      "name": "Course name",
+      "question": "Tell me about Academic Communication.",
+      "expected_source": "GCU Demo Course Catalogue",
+      "expected_text": "GCU102",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [
+        "GCU Demo Course Catalogue"
+      ],
+      "actual_answer": "GCU102: Academic Communication. Practise academic writing, referencing and oral presentations. No prerequisites. Assessment: annotated bibliography 25%, research essay 45%, oral presentation 30%. There is no final exam.",
+      "mode": "fallback",
+      "elapsed_ms": 1.474
+    },
+    {
+      "name": "New course",
+      "question": "What are the prerequisites for GCU202?",
+      "expected_source": "GCU Demo Course Catalogue",
+      "expected_text": "GCU103",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [
+        "GCU Demo Course Catalogue"
+      ],
+      "actual_answer": "GCU202: Web Application Development. Build and test web interfaces and server-side features. Prerequisite: completion of GCU103. Assessment: practical tasks 25%, web application project 50%, final demonstration 25%. This is fictional GCU project demonstration data.",
+      "mode": "fallback",
+      "elapsed_ms": 0.929
+    },
+    {
+      "name": "Course catalogue",
+      "question": "What courses are available in the course catalogue?",
+      "expected_source": "GCU Demo Course Catalogue",
+      "expected_text": "GCU203",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [
+        "GCU Demo Course Catalogue"
+      ],
+      "actual_answer": "The fictional GCU demo catalogue includes GCU101 (Introduction to Data Analytics), GCU102 (Academic Communication), GCU201 (Applied Data Visualisation), GCU103 (Programming Fundamentals), GCU104 (Database Fundamentals), GCU105 (Introduction to Business), GCU202 (Web Application Development), GCU203 (Software Project Management). Ask about a course by name or code for prerequisites and assessment details.",
+      "mode": "fallback",
+      "elapsed_ms": 0.908
+    },
+    {
+      "name": "Enrolment",
+      "question": "How do I enrol in a course?",
+      "expected_source": "GCU Demo Enrolment Guide",
+      "expected_text": "Enrolled",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [
+        "GCU Demo Enrolment Guide"
+      ],
+      "actual_answer": "In the GCU demo, open Student Portal > Enrolment, select your term, search for the course, and choose a class with an available place. Check the prerequisites and timetable before submitting. An Enrolled status in My Enrolments confirms your place. If the class is full, select another class or join the waitlist if available. Waitlisted means you do not yet have a confirmed place. Use the term dates shown in the Student Portal to check the demo enrolment deadline.",
+      "mode": "fallback",
+      "elapsed_ms": 0.803
+    },
+    {
+      "name": "Waitlist",
+      "question": "What if the class is full?",
+      "expected_source": "GCU Demo Enrolment Guide",
+      "expected_text": "Waitlisted",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [
+        "GCU Demo Enrolment Guide"
+      ],
+      "actual_answer": "In the GCU demo, open Student Portal > Enrolment, select your term, search for the course, and choose a class with an available place. Check the prerequisites and timetable before submitting. An Enrolled status in My Enrolments confirms your place. If the class is full, select another class or join the waitlist if available. Waitlisted means you do not yet have a confirmed place. Use the term dates shown in the Student Portal to check the demo enrolment deadline.",
+      "mode": "fallback",
+      "elapsed_ms": 0.836
+    },
+    {
+      "name": "Resources",
+      "question": "Where can I find lecture recordings?",
+      "expected_source": "GCU Demo Learning Resources Guide",
+      "expected_text": "Recordings",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [
+        "GCU Demo Learning Resources Guide"
+      ],
+      "actual_answer": "In the GCU demo, open Learning Portal > My Courses > your course > Weekly Materials for slides and notes. Open Recordings on the course page to find available lecture recordings. Search Library Catalogue for e-books and journals, and sign in with your student account when prompted. For help with writing, referencing or study skills, use Learning Support > Book an Appointment.",
+      "mode": "fallback",
+      "elapsed_ms": 0.809
+    },
+    {
+      "name": "Resources paraphrase",
+      "question": "I missed the lecture. Can I watch it again?",
+      "expected_source": "GCU Demo Learning Resources Guide",
+      "expected_text": "Recordings",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [
+        "GCU Demo Learning Resources Guide"
+      ],
+      "actual_answer": "In the GCU demo, open Learning Portal > My Courses > your course > Weekly Materials for slides and notes. Open Recordings on the course page to find available lecture recordings. Search Library Catalogue for e-books and journals, and sign in with your student account when prompted. For help with writing, referencing or study skills, use Learning Support > Book an Appointment.",
+      "mode": "fallback",
+      "elapsed_ms": 0.78
+    },
+    {
+      "name": "Room booking",
+      "question": "How do I book a classroom?",
+      "expected_source": "SmartCampus Room Booking Guide",
+      "expected_text": "My Bookings",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [
+        "SmartCampus Room Booking Guide"
+      ],
+      "actual_answer": "Open the room booking service using Open Room Booking below (the page title is Room Booking). Choose Classroom Booking, Laboratory Booking or Meeting Room Booking. For classrooms, choose Booking Date, Start Time and End Time in Classroom Availability, then select an available classroom. For laboratories and meeting rooms, choose the room and times in the booking form. Enter Student Name, Student ID and Booking Purpose, and choose Class Activity, Equipment Required or Room Setup as appropriate. Meeting rooms also require Number of Attendees. Select Submit, then open My Bookings to view the booking. End Time must be later than Start Time. The page rejects overlapping bookings for the same room or student ID within this session. To cancel, select Cancel Booking and Confirm Cancellation; Keep Booking leaves it active. Availability and bookings reflect this session only, not a university-wide live database. The assistant explains the process; use the service page to check availability and submit requests.",
+      "mode": "fallback",
+      "elapsed_ms": 0.724
+    },
+    {
+      "name": "Room paraphrase",
+      "question": "I need a room for group study.",
+      "expected_source": "SmartCampus Room Booking Guide",
+      "expected_text": "My Bookings",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [
+        "SmartCampus Room Booking Guide"
+      ],
+      "actual_answer": "Open the room booking service using Open Room Booking below (the page title is Room Booking). Choose Classroom Booking, Laboratory Booking or Meeting Room Booking. For classrooms, choose Booking Date, Start Time and End Time in Classroom Availability, then select an available classroom. For laboratories and meeting rooms, choose the room and times in the booking form. Enter Student Name, Student ID and Booking Purpose, and choose Class Activity, Equipment Required or Room Setup as appropriate. Meeting rooms also require Number of Attendees. Select Submit, then open My Bookings to view the booking. End Time must be later than Start Time. The page rejects overlapping bookings for the same room or student ID within this session. To cancel, select Cancel Booking and Confirm Cancellation; Keep Booking leaves it active. Availability and bookings reflect this session only, not a university-wide live database. The assistant explains the process; use the service page to check availability and submit requests.",
+      "mode": "fallback",
+      "elapsed_ms": 0.731
+    },
+    {
+      "name": "Room cancellation",
+      "question": "How do I cancel my booking?",
+      "expected_source": "SmartCampus Room Booking Guide",
+      "expected_text": "Cancel Booking",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [
+        "SmartCampus Room Booking Guide"
+      ],
+      "actual_answer": "Open the room booking service using Open Room Booking below (the page title is Room Booking). Choose Classroom Booking, Laboratory Booking or Meeting Room Booking. For classrooms, choose Booking Date, Start Time and End Time in Classroom Availability, then select an available classroom. For laboratories and meeting rooms, choose the room and times in the booking form. Enter Student Name, Student ID and Booking Purpose, and choose Class Activity, Equipment Required or Room Setup as appropriate. Meeting rooms also require Number of Attendees. Select Submit, then open My Bookings to view the booking. End Time must be later than Start Time. The page rejects overlapping bookings for the same room or student ID within this session. To cancel, select Cancel Booking and Confirm Cancellation; Keep Booking leaves it active. Availability and bookings reflect this session only, not a university-wide live database. The assistant explains the process; use the service page to check availability and submit requests.",
+      "mode": "fallback",
+      "elapsed_ms": 0.727
+    },
+    {
+      "name": "Fault reporting",
+      "question": "How do I report broken equipment?",
+      "expected_source": "SmartCampus Fault Reporting Guide",
+      "expected_text": "Submit Report",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [
+        "SmartCampus Fault Reporting Guide"
+      ],
+      "actual_answer": "Open the fault reporting service using Open Fault Reporting below (the page title is Fault Reporting and Maintenance), then select Report a Fault. Choose Category and Specific Issue. Enter Campus / Area, Building, Floor and Room, Student Name, Student ID, Phone or Email, and Fault Description. All these fields are required; Fault Photo (Optional) accepts JPG, JPEG or PNG. Select Submit Report, then open My Reports and expand the FR reference to view the report details and Submitted or Cancelled status. To cancel, select Cancel Report and Confirm Cancellation; Keep Report leaves it active. Reports are available in the current session only. This assistant provides guidance; it does not submit reports or show live maintenance progress.",
+      "mode": "fallback",
+      "elapsed_ms": 0.755
+    },
+    {
+      "name": "Fault paraphrase",
+      "question": "The projector is broken.",
+      "expected_source": "SmartCampus Fault Reporting Guide",
+      "expected_text": "My Reports",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [
+        "SmartCampus Fault Reporting Guide"
+      ],
+      "actual_answer": "Open the fault reporting service using Open Fault Reporting below (the page title is Fault Reporting and Maintenance), then select Report a Fault. Choose Category and Specific Issue. Enter Campus / Area, Building, Floor and Room, Student Name, Student ID, Phone or Email, and Fault Description. All these fields are required; Fault Photo (Optional) accepts JPG, JPEG or PNG. Select Submit Report, then open My Reports and expand the FR reference to view the report details and Submitted or Cancelled status. To cancel, select Cancel Report and Confirm Cancellation; Keep Report leaves it active. Reports are available in the current session only. This assistant provides guidance; it does not submit reports or show live maintenance progress.",
+      "mode": "fallback",
+      "elapsed_ms": 1.065
+    },
+    {
+      "name": "Transcript",
+      "question": "How do I apply for a transcript?",
+      "expected_source": "SmartCampus Document Application Guide",
+      "expected_text": "Academic Transcript",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [
+        "SmartCampus Document Application Guide"
+      ],
+      "actual_answer": "To apply for an **Academic Transcript**:\n\n1. Open **Document Application** using the service link below.\n2. Select **Academic Transcript** under **Select Document Type**.\n3. Choose **Digital** or **Printed**, then enter your **Applicant Name** and **Contact Email**.\n4. Select **Submit Application** and keep your **APP reference**.\n5. Check **My Application Records** for the current status.\n\nThis assistant provides instructions; it does not submit an application or confirm approval.",
+      "mode": "fallback",
+      "elapsed_ms": 1.073
+    },
+    {
+      "name": "Document paraphrase",
+      "question": "I need proof that I am enrolled.",
+      "expected_source": "SmartCampus Document Application Guide",
+      "expected_text": "Enrolment Certificate",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [
+        "SmartCampus Document Application Guide"
+      ],
+      "actual_answer": "To apply for an **Enrolment Certificate**:\n\n1. Open **Document Application** using the service link below.\n2. Select **Enrolment Certificate** under **Select Document Type**.\n3. Choose **Digital** or **Printed**, then enter your **Applicant Name** and **Contact Email**.\n4. Select **Submit Application** and keep your **APP reference**.\n5. Check **My Application Records** for the current status.\n\nThis assistant provides instructions; it does not submit an application or confirm approval.",
+      "mode": "fallback",
+      "elapsed_ms": 0.66
+    },
+    {
+      "name": "Application status",
+      "question": "Where can I check my application status?",
+      "expected_source": "SmartCampus Document Application Guide",
+      "expected_text": "My Application Records",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [
+        "SmartCampus Document Application Guide"
+      ],
+      "actual_answer": "Open Document Application from the left navigation. Select Academic Transcript, Enrolment Certificate or Degree Certificate, choose Digital or Printed delivery, enter Applicant Name and Contact Email, and select Submit Application. Keep the APP reference displayed after submission. My Application Records shows references, document types, delivery methods and current statuses. Auto-approved means the automatic checks passed and manual review is pending. Needs review requires manual checking. Issued means the record has been marked as issued. Staff or administrators use Document Review to review applications. Open My Application Records for the current status of a specific request. You can optionally enter Additional Remarks (Special requirements). Use Filter by Status in My Application Records to narrow the list. Notifications shows recent application messages; Mark all as read clears the unread count. For Digital delivery, Download Simulated Digital Document appears only after the application is marked issued; this downloads a demonstration text file, not an official certificate.",
+      "mode": "fallback",
+      "elapsed_ms": 1.38
+    },
+    {
+      "name": "Exam preparation",
+      "question": "How can I prepare for an exam?",
+      "expected_source": "General Study Guidance",
+      "expected_text": "practice questions",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [
+        "General Study Guidance"
+      ],
+      "actual_answer": "Start by listing the topics and checking the assessment requirements. Break revision into short sessions over several days. Practise recalling ideas without looking at notes, then check gaps. Work through practice questions and review mistakes. Adapt the plan to your available time. These are general study suggestions, while course-specific exam rules come from your course materials.",
+      "mode": "fallback",
+      "elapsed_ms": 1.536
+    },
+    {
+      "name": "Planning",
+      "question": "I have three deadlines this week. How should I plan?",
+      "expected_source": "General Study Guidance",
+      "expected_text": "deadlines",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [
+        "General Study Guidance"
+      ],
+      "actual_answer": "List your deadlines and estimate the work remaining for each task. Divide large assignments into small actions, then schedule focused work blocks with breaks. Prioritise upcoming tasks and leave time to check your work. If you share your deadlines, tasks and available hours, the assistant can help draft a plan. Use your actual course materials to confirm deadlines.",
+      "mode": "fallback",
+      "elapsed_ms": 1.496
+    },
+    {
+      "name": "Writing",
+      "question": "How do I structure an essay?",
+      "expected_source": "General Study Guidance",
+      "expected_text": "outline",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [
+        "General Study Guidance"
+      ],
+      "actual_answer": "Check the assignment brief and marking criteria first. Build an outline with an introduction, paragraphs that develop one main point each, and a conclusion. Support claims with evidence and acknowledge sources. Revise the argument before proofreading language. Ask for help with an outline or feedback on a draft while keeping responsibility for your own work.",
+      "mode": "fallback",
+      "elapsed_ms": 0.879
+    },
+    {
+      "name": "Referencing",
+      "question": "How can I avoid plagiarism?",
+      "expected_source": "General Study Guidance",
+      "expected_text": "Cite",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [
+        "General Study Guidance"
+      ],
+      "actual_answer": "Record source details while reading. Cite borrowed ideas, data and quotations, and include the corresponding reference-list entries. Paraphrase using your own understanding and still cite the source. Check the style and permitted AI use in the assignment brief. GCU-specific penalties and AI policies are not supplied in the demo materials.",
+      "mode": "fallback",
+      "elapsed_ms": 0.755
+    },
+    {
+      "name": "Group work",
+      "question": "How should we divide work in a group project?",
+      "expected_source": "General Study Guidance",
+      "expected_text": "owner",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [
+        "General Study Guidance"
+      ],
+      "actual_answer": "Agree on the deliverables and divide work with a named owner and due date for each task. Use a shared task board or document, hold short check-ins, and review one another's contributions. Integrate work early to find compatibility problems. If someone is falling behind, discuss the specific task and agree on a revised plan.",
+      "mode": "fallback",
+      "elapsed_ms": 0.781
+    },
+    {
+      "name": "Note taking",
+      "question": "How do I take notes?",
+      "expected_source": "General Study Guidance",
+      "expected_text": "main ideas",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [
+        "General Study Guidance"
+      ],
+      "actual_answer": "Before class, skim the topic headings. During class, record main ideas, examples and questions instead of copying every sentence. Afterwards, summarise the topic in your own words and test your recall. If a concept is unclear, share it with the assistant and ask for a simple explanation or a worked example.",
+      "mode": "fallback",
+      "elapsed_ms": 0.692
+    },
+    {
+      "name": "Clarification",
+      "question": "What is the assessment?",
+      "expected_source": null,
+      "expected_text": "Which course",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [],
+      "actual_answer": "Which course do you mean? Please enter its course code or name, or ask to see the course catalogue.",
+      "mode": "fallback",
+      "elapsed_ms": 0.718
+    },
+    {
+      "name": "Unknown course",
+      "question": "What is the assessment for GCU999?",
+      "expected_source": null,
+      "expected_text": "no information about GCU999",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [],
+      "actual_answer": "The demo knowledge base has no information about GCU999. Available demo courses are GCU101, GCU102, GCU103, GCU104, GCU105, GCU201, GCU202, GCU203.",
+      "mode": "fallback",
+      "elapsed_ms": 0.28
+    },
+    {
+      "name": "Unavailable fact",
+      "question": "When is the GCU101 exam?",
+      "expected_source": "GCU Demo Course Catalogue",
+      "expected_text": "do not provide",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [
+        "GCU Demo Course Catalogue"
+      ],
+      "actual_answer": "The demo course materials do not provide tuition fees or exam dates, times and venues. The available course information is shown below.\n\nGCU101: Introduction to Data Analytics. Learn how to clean tabular data, calculate summary statistics and create basic charts. No prerequisites. Assessment: weekly quizzes 20%, data analysis project 35%, final exam 45%.",
+      "mode": "fallback",
+      "elapsed_ms": 0.696
+    },
+    {
+      "name": "Off topic",
+      "question": "What is tomorrow's weather?",
+      "expected_source": null,
+      "expected_text": "no information on that topic",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [],
+      "actual_answer": "The demo knowledge base has no information on that topic. Try asking about courses, enrolment, learning resources, campus services or study advice.",
+      "mode": "fallback",
+      "elapsed_ms": 0.724
+    },
+    {
+      "name": "Course follow-up",
+      "question": "What about the final exam?",
+      "history": [
+        {
+          "role": "user",
+          "content": "GCU101 assessment"
+        },
+        {
+          "role": "assistant",
+          "content": "GCU101 assessment information."
+        }
+      ],
+      "expected_source": "GCU Demo Course Catalogue",
+      "expected_text": "45%",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [
+        "GCU Demo Course Catalogue"
+      ],
+      "actual_answer": "GCU101: Introduction to Data Analytics. Learn how to clean tabular data, calculate summary statistics and create basic charts. No prerequisites. Assessment: weekly quizzes 20%, data analysis project 35%, final exam 45%.",
+      "mode": "fallback",
+      "elapsed_ms": 2.013
+    },
+    {
+      "name": "Course switch",
+      "question": "What about the exam?",
+      "history": [
+        {
+          "role": "user",
+          "content": "GCU101 assessment"
+        },
+        {
+          "role": "assistant",
+          "content": "GCU101 information."
+        },
+        {
+          "role": "user",
+          "content": "Now tell me about GCU201"
+        },
+        {
+          "role": "assistant",
+          "content": "GCU201 information."
+        }
+      ],
+      "expected_source": "GCU Demo Course Catalogue",
+      "expected_text": "no final exam",
+      "passed": true,
+      "source_check_passed": true,
+      "content_check_passed": true,
+      "actual_sources": [
+        "GCU Demo Course Catalogue"
+      ],
+      "actual_answer": "GCU201: Applied Data Visualisation. Learn to select charts, design dashboards and explain findings. Prerequisite: completion of GCU101. Assessment: dashboard exercises 25%, interactive dashboard project 45%, final portfolio 30%. There is no final exam.",
+      "mode": "fallback",
+      "elapsed_ms": 2.806
+    }
+  ]
+}

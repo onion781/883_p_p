@@ -13,9 +13,15 @@
       "syllabus",
       "prerequisites",
       "assessment",
-      "final exam"
+      "final exam",
+      "entry requirements",
+      "prior study",
+      "how is it graded",
+      "how am i graded",
+      "grading",
+      "exam weighting"
     ],
-    "answer": "The GCU demo catalogue includes GCU101 (Introduction to Data Analytics), GCU102 (Academic Communication), and GCU201 (Applied Data Visualisation). Ask about a course by its name or code for prerequisites and assessment details."
+    "answer": "The fictional GCU demo catalogue includes GCU101 (Introduction to Data Analytics), GCU102 (Academic Communication), GCU201 (Applied Data Visualisation), GCU103 (Programming Fundamentals), GCU104 (Database Fundamentals), GCU105 (Introduction to Business), GCU202 (Web Application Development), GCU203 (Software Project Management). Ask about a course by name or code for prerequisites and assessment details."
   },
   {
     "category": "Introduction to Data Analytics",
@@ -24,7 +30,11 @@
     "keywords": [
       "introduction to data analytics"
     ],
-    "answer": "GCU101: Introduction to Data Analytics. Learn how to clean tabular data, calculate summary statistics and create basic charts. No prerequisites. Assessment: weekly quizzes 20%, data analysis project 35%, final exam 45%."
+    "answer": "GCU101: Introduction to Data Analytics. Learn how to clean tabular data, calculate summary statistics and create basic charts. No prerequisites. Assessment: weekly quizzes 20%, data analysis project 35%, final exam 45%.",
+    "prerequisites": [],
+    "interest_areas": [
+      "Data analysis"
+    ]
   },
   {
     "category": "Academic Communication",
@@ -33,7 +43,11 @@
     "keywords": [
       "academic communication"
     ],
-    "answer": "GCU102: Academic Communication. Practise academic writing, referencing and oral presentations. No prerequisites. Assessment: annotated bibliography 25%, research essay 45%, oral presentation 30%. There is no final exam."
+    "answer": "GCU102: Academic Communication. Practise academic writing, referencing and oral presentations. No prerequisites. Assessment: annotated bibliography 25%, research essay 45%, oral presentation 30%. There is no final exam.",
+    "prerequisites": [],
+    "interest_areas": [
+      "Academic communication"
+    ]
   },
   {
     "category": "Applied Data Visualisation",
@@ -43,7 +57,13 @@
       "applied data visualisation",
       "applied data visualization"
     ],
-    "answer": "GCU201: Applied Data Visualisation. Learn to select charts, design dashboards and explain findings. Prerequisite: completion of GCU101. Assessment: dashboard exercises 25%, interactive dashboard project 45%, final portfolio 30%. There is no final exam."
+    "answer": "GCU201: Applied Data Visualisation. Learn to select charts, design dashboards and explain findings. Prerequisite: completion of GCU101. Assessment: dashboard exercises 25%, interactive dashboard project 45%, final portfolio 30%. There is no final exam.",
+    "prerequisites": [
+      "GCU101"
+    ],
+    "interest_areas": [
+      "Data analysis"
+    ]
   },
   {
     "category": "Enrolment",
@@ -87,8 +107,284 @@
       "academic support",
       "learning support",
       "writing help",
-      "study skills"
+      "study skills",
+      "missed the lecture",
+      "watch it again",
+      "watch the lecture",
+      "lecture video",
+      "lecture videos",
+      "reading materials",
+      "digital books",
+      "help with writing"
     ],
     "answer": "In the GCU demo, open Learning Portal > My Courses > your course > Weekly Materials for slides and notes. Open Recordings on the course page to find available lecture recordings. Search Library Catalogue for e-books and journals, and sign in with your student account when prompted. For help with writing, referencing or study skills, use Learning Support > Book an Appointment."
+  },
+  {
+    "category": "Room booking",
+    "source": "SmartCampus Room Booking Guide",
+    "keywords": [
+      "book a classroom",
+      "book a room",
+      "room booking",
+      "classroom booking",
+      "reserve a classroom",
+      "reserve a room",
+      "book a laboratory",
+      "meeting room",
+      "cancel a booking",
+      "cancel my booking",
+      "my bookings",
+      "room availability",
+      "available classrooms",
+      "room for group study",
+      "study room",
+      "space for a meeting",
+      "reserve a space",
+      "book a study space",
+      "booking cancellation"
+    ],
+    "page": "pages/03_classroom_booking.py",
+    "answer": "Open the room booking service using Open Room Booking below (the page title is Room Booking). Choose Classroom Booking, Laboratory Booking or Meeting Room Booking. For classrooms, choose Booking Date, Start Time and End Time in Classroom Availability, then select an available classroom. For laboratories and meeting rooms, choose the room and times in the booking form. Enter Student Name, Student ID and Booking Purpose, and choose Class Activity, Equipment Required or Room Setup as appropriate. Meeting rooms also require Number of Attendees. Select Submit, then open My Bookings to view the booking. End Time must be later than Start Time. The page rejects overlapping bookings for the same room or student ID within this session. To cancel, select Cancel Booking and Confirm Cancellation; Keep Booking leaves it active. Availability and bookings reflect this session only, not a university-wide live database. The assistant explains the process; use the service page to check availability and submit requests."
+  },
+  {
+    "category": "Fault reporting",
+    "source": "SmartCampus Fault Reporting Guide",
+    "keywords": [
+      "report a fault",
+      "report a problem",
+      "report broken",
+      "broken projector",
+      "broken chair",
+      "broken desk",
+      "broken equipment",
+      "lighting fault",
+      "water leak",
+      "maintenance",
+      "fault reporting",
+      "my reports",
+      "cancel a report",
+      "something is broken",
+      "equipment is broken",
+      "projector is broken",
+      "light is broken",
+      "chair is broken",
+      "not working",
+      "needs repair",
+      "leaking tap"
+    ],
+    "page": "pages/04_fault_maintenance.py",
+    "answer": "Open the fault reporting service using Open Fault Reporting below (the page title is Fault Reporting and Maintenance), then select Report a Fault. Choose Category and Specific Issue. Enter Campus / Area, Building, Floor and Room, Student Name, Student ID, Phone or Email, and Fault Description. All these fields are required; Fault Photo (Optional) accepts JPG, JPEG or PNG. Select Submit Report, then open My Reports and expand the FR reference to view the report details and Submitted or Cancelled status. To cancel, select Cancel Report and Confirm Cancellation; Keep Report leaves it active. Reports are available in the current session only. This assistant provides guidance; it does not submit reports or show live maintenance progress."
+  },
+  {
+    "category": "Document applications",
+    "source": "SmartCampus Document Application Guide",
+    "keywords": [
+      "transcript",
+      "enrolment certificate",
+      "enrollment certificate",
+      "degree certificate",
+      "document application",
+      "apply for a document",
+      "request a certificate",
+      "application status",
+      "my application",
+      "application reference",
+      "proof of enrolment",
+      "proof of enrollment",
+      "proof that i am enrolled",
+      "proof that i'm enrolled",
+      "grades on paper",
+      "official grades",
+      "academic record",
+      "certificate of enrolment"
+    ],
+    "page": "pages/05_document_application.py",
+    "answer": "Open Document Application from the left navigation. Select Academic Transcript, Enrolment Certificate or Degree Certificate, choose Digital or Printed delivery, enter Applicant Name and Contact Email, and select Submit Application. Keep the APP reference displayed after submission. My Application Records shows references, document types, delivery methods and current statuses. Auto-approved means the automatic checks passed and manual review is pending. Needs review requires manual checking. Issued means the record has been marked as issued. Staff or administrators use Document Review to review applications. Open My Application Records for the current status of a specific request. You can optionally enter Additional Remarks (Special requirements). Use Filter by Status in My Application Records to narrow the list. Notifications shows recent application messages; Mark all as read clears the unread count. For Digital delivery, Download Simulated Digital Document appears only after the application is marked issued; this downloads a demonstration text file, not an official certificate."
+  },
+  {
+    "category": "System navigation",
+    "source": "SmartCampus Student Services Guide",
+    "keywords": [
+      "campus services",
+      "student services",
+      "what can you do",
+      "how can you help",
+      "what services",
+      "help me use",
+      "sign in",
+      "log in",
+      "login",
+      "sign out"
+    ],
+    "answer": "Sign in to SmartCampus to access its pages from the left navigation. The Campus Assistant explains courses, enrolment, learning resources, room booking, fault reporting and document applications. Use Open Room Booking for the Room Booking page, Open Fault Reporting for Fault Reporting and Maintenance, and Open Document Application for Unified Document Application. The assistant supplies service instructions and links; complete requests and check records on the service pages. Room bookings and fault reports are stored in the current session only; document applications are stored in SQLite. Document Review is restricted to staff and administrators. Use Sign out in the sidebar when finished. Course, enrolment and learning-resource descriptions in the knowledge base are fictional GCU demo data. Service instructions describe the implemented prototype."
+  },
+  {
+    "category": "Programming Fundamentals",
+    "source": "GCU Demo Course Catalogue",
+    "course_code": "GCU103",
+    "keywords": [
+      "programming fundamentals"
+    ],
+    "answer": "GCU103: Programming Fundamentals. Write simple Python programs using variables, functions and lists. Prerequisite: none. Assessment: coding exercises 30%, programming project 40%, final exam 30%. This is fictional GCU project demonstration data.",
+    "prerequisites": [],
+    "interest_areas": [
+      "Programming"
+    ]
+  },
+  {
+    "category": "Database Fundamentals",
+    "source": "GCU Demo Course Catalogue",
+    "course_code": "GCU104",
+    "keywords": [
+      "database fundamentals"
+    ],
+    "answer": "GCU104: Database Fundamentals. Model relational data and write SQL queries. Prerequisite: none. Assessment: SQL exercises 25%, database design project 40%, final exam 35%. This is fictional GCU project demonstration data.",
+    "prerequisites": [],
+    "interest_areas": [
+      "Databases"
+    ]
+  },
+  {
+    "category": "Introduction to Business",
+    "source": "GCU Demo Course Catalogue",
+    "course_code": "GCU105",
+    "keywords": [
+      "introduction to business"
+    ],
+    "answer": "GCU105: Introduction to Business. Explore organisations, customers and basic business planning. Prerequisite: none. Assessment: case analysis 30%, group presentation 30%, final report 40%. This is fictional GCU project demonstration data.",
+    "prerequisites": [],
+    "interest_areas": [
+      "Business"
+    ]
+  },
+  {
+    "category": "Web Application Development",
+    "source": "GCU Demo Course Catalogue",
+    "course_code": "GCU202",
+    "keywords": [
+      "web application development"
+    ],
+    "answer": "GCU202: Web Application Development. Build and test web interfaces and server-side features. Prerequisite: completion of GCU103. Assessment: practical tasks 25%, web application project 50%, final demonstration 25%. This is fictional GCU project demonstration data.",
+    "prerequisites": [
+      "GCU103"
+    ],
+    "interest_areas": [
+      "Programming"
+    ]
+  },
+  {
+    "category": "Software Project Management",
+    "source": "GCU Demo Course Catalogue",
+    "course_code": "GCU203",
+    "keywords": [
+      "software project management"
+    ],
+    "answer": "GCU203: Software Project Management. Plan scope, schedules, risks and team responsibilities. Prerequisite: none. Assessment: project plan 30%, progress presentation 20%, final project report 50%. This is fictional GCU project demonstration data.",
+    "prerequisites": [],
+    "interest_areas": [
+      "Project management"
+    ]
+  },
+  {
+    "category": "Exam preparation",
+    "source": "General Study Guidance",
+    "kind": "study_guidance",
+    "keywords": [
+      "prepare for an exam",
+      "prepare for exams",
+      "exam preparation",
+      "exam revision",
+      "revise for",
+      "revision plan",
+      "study for an exam",
+      "study for exams"
+    ],
+    "answer": "Start by listing the topics and checking the assessment requirements. Break revision into short sessions over several days. Practise recalling ideas without looking at notes, then check gaps. Work through practice questions and review mistakes. Adapt the plan to your available time. These are general study suggestions, while course-specific exam rules come from your course materials."
+  },
+  {
+    "category": "Time management",
+    "source": "General Study Guidance",
+    "kind": "study_guidance",
+    "keywords": [
+      "time management",
+      "manage my time",
+      "study schedule",
+      "study plan",
+      "deadlines",
+      "procrastination",
+      "procrastinating",
+      "plan my week",
+      "organise my study",
+      "organize my study"
+    ],
+    "answer": "List your deadlines and estimate the work remaining for each task. Divide large assignments into small actions, then schedule focused work blocks with breaks. Prioritise upcoming tasks and leave time to check your work. If you share your deadlines, tasks and available hours, the assistant can help draft a plan. Use your actual course materials to confirm deadlines."
+  },
+  {
+    "category": "Academic writing",
+    "source": "General Study Guidance",
+    "kind": "study_guidance",
+    "keywords": [
+      "essay",
+      "academic writing",
+      "structure a report",
+      "report structure",
+      "write a report",
+      "thesis statement",
+      "research writing"
+    ],
+    "answer": "Check the assignment brief and marking criteria first. Build an outline with an introduction, paragraphs that develop one main point each, and a conclusion. Support claims with evidence and acknowledge sources. Revise the argument before proofreading language. Ask for help with an outline or feedback on a draft while keeping responsibility for your own work."
+  },
+  {
+    "category": "Referencing and academic integrity",
+    "source": "General Study Guidance",
+    "kind": "study_guidance",
+    "keywords": [
+      "plagiarism",
+      "referencing",
+      "citation",
+      "cite a source",
+      "cite sources",
+      "academic integrity",
+      "reference list",
+      "paraphrase",
+      "paraphrasing"
+    ],
+    "answer": "Record source details while reading. Cite borrowed ideas, data and quotations, and include the corresponding reference-list entries. Paraphrase using your own understanding and still cite the source. Check the style and permitted AI use in the assignment brief. GCU-specific penalties and AI policies are not supplied in the demo materials."
+  },
+  {
+    "category": "Group project collaboration",
+    "source": "General Study Guidance",
+    "kind": "study_guidance",
+    "keywords": [
+      "group project",
+      "group assignment",
+      "teamwork",
+      "team work",
+      "divide the work",
+      "divide work",
+      "team member",
+      "team members",
+      "group member",
+      "group members"
+    ],
+    "answer": "Agree on the deliverables and divide work with a named owner and due date for each task. Use a shared task board or document, hold short check-ins, and review one another's contributions. Integrate work early to find compatibility problems. If someone is falling behind, discuss the specific task and agree on a revised plan."
+  },
+  {
+    "category": "Lecture notes and understanding",
+    "source": "General Study Guidance",
+    "kind": "study_guidance",
+    "keywords": [
+      "take notes",
+      "note taking",
+      "lecture notes",
+      "understand a concept",
+      "understand this concept",
+      "explain this concept",
+      "explain a concept",
+      "active recall",
+      "study techniques",
+      "learning techniques"
+    ],
+    "answer": "Before class, skim the topic headings. During class, record main ideas, examples and questions instead of copying every sentence. Afterwards, summarise the topic in your own words and test your recall. If a concept is unclear, share it with the assistant and ask for a simple explanation or a worked example."
   }
 ]
