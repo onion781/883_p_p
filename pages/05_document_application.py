@@ -156,6 +156,8 @@ st.markdown("### 📋 My Application Records")
 # ========== 筛选器（同步新增 Deny Application）==========
 status_options = [
     "All",
+    "Submitted",
+    "Pending manual review",
     "Auto‑approved, pending manual review",
     "Approve and Release Document",
     "Deny Application",
@@ -168,6 +170,8 @@ all_rows = conn.execute("SELECT * FROM applications WHERE student_ref=? ORDER BY
 conn.close()
 
 status_cn = {
+    "submitted": "Submitted",
+    "needs_review": "Pending manual review",
     "auto_approved": "Auto‑approved, pending manual review",
     "issued": "Approve and Release Document",
     "rejected": "Deny Application",

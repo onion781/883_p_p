@@ -2,8 +2,11 @@ import streamlit as st
 import sqlite3
 from pathlib import Path
 
+from core.database import init_db, save_document_review
+
 from core.auth import require_roles
 require_roles("staff", "admin")
+init_db()
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
@@ -35,7 +38,7 @@ conn_stat = get_db_conn()
 stat_all = conn_stat.execute("SELECT COUNT(*) total FROM applications").fetchone()
 stat_pending = conn_stat.execute("""
 SELECT COUNT(*) cnt FROM applications
-WHERE status = 'auto_approved'
+WHERE status IN ('submitted', 'auto_approved', 'needs_review')
 """).fetchone()
 stat_issued = conn_stat.execute("SELECT COUNT(*) cnt FROM applications WHERE status='issued'").fetchone()
 stat_rejected = conn_stat.execute("SELECT COUNT(*) cnt FROM applications WHERE status='rejected'").fetchone()
@@ -53,6 +56,9 @@ st.divider()
 col_a, col_b = st.columns(2)
 status_filter = col_a.selectbox("Filter by application status", [
     "All",
+    "submitted",
+    "needs_review",
+    "cancelled",
     "auto_approved",
     "issued",
     "rejected"
@@ -92,6 +98,9 @@ doc_map_display = {
 }
 
 status_cn = {
+    "submitted": "Submitted",
+    "needs_review": "Pending manual review",
+    "cancelled": "Application cancelled by applicant",
     "auto_approved": "Auto‑approved, pending manual review",
     "issued": "Approve and Release Document",
     "rejected": "Deny Application"
@@ -131,24 +140,11 @@ else:
                 else:
                     target_status = "rejected"
 
-                conn2 = get_db_conn()
-                conn2.execute('''
-                UPDATE applications SET status=?, updated_at=CURRENT_TIMESTAMP WHERE id=?
-                ''', (target_status, item["id"]))
-
-                conn2.execute('''
-                INSERT OR REPLACE INTO document_reviews (application_id, review_status, review_reasons)
-                VALUES (?,?,?)
-                ''', (item["id"], target_status, admin_note.strip()))
-
-                conn2.commit()
-                conn2.close()
-
-                if target_status != item["status"]:
-                    note_msg = admin_note.strip() if admin_note.strip() else "No admin note"
-                    msg_text = f"Application {item['reference']} status updated to: {status_cn[target_status]}. Admin note: {note_msg}"
-                    add_student_notification(item["student_ref"], msg_text)
+                try:
+                    save_document_review(item["id"], target_status, admin_note)
+                except (sqlite3.Error, ValueError):
+                    st.error("The review could not be saved. No changes were committed. Please try again.")
+                    st.stop()
 
                 st.success(f"Successfully saved review for {item['reference']}!")
                 st.rerun()
-
