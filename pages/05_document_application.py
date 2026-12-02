@@ -123,47 +123,44 @@ remarks = st.text_area("Additional Remarks (Special requirements)", placeholder=
 
 if st.button("Submit Application"):
     ok, msg = auto_check(document_type, applicant_name, email)
-    ref_id = f"APP-{uuid.uuid4().hex[:8].upper()}"
 
+    if not ok:
+        # 校验失败：直接拦截，不入库、不发给管理员
+        st.error(f"Auto‑check failed: {msg}. Please fix the information and submit again.")
+        st.stop()
+
+    # 只有自动校验通过，才往下走，生成申请、写入审核记录、发通知
+    ref_id = f"APP-{uuid.uuid4().hex[:8].upper()}"
     conn = get_db_conn()
-    if ok:
-        app_status = "auto_approved"
-        cur = conn.execute('''
-        INSERT INTO applications
-        (reference,applicant_name,student_ref,document_type,delivery_method,email,remarks,status)
-        VALUES (?,?,?,?,?,?,?,?)
-        ''', (ref_id, applicant_name, student_ref, document_type, delivery_method, email, remarks, app_status))
-        app_id = cur.lastrowid
-        conn.execute('''
-        INSERT INTO document_reviews (application_id,review_status,review_reasons)
-        VALUES (?,?,?)
-        ''', (app_id, "auto_approved", msg))
-        conn.commit()
-        st.success(f"{msg}. Application Reference: {ref_id}")
-        add_notification(student_ref, f"Your application {ref_id} has passed auto‑check, waiting admin review.")
-    else:
-        app_status = "needs_review"
-        cur = conn.execute('''
-        INSERT INTO applications
-        (reference,applicant_name,student_ref,document_type,delivery_method,email,remarks,status)
-        VALUES (?,?,?,?,?,?,?,?)
-        ''', (ref_id, applicant_name, student_ref, document_type, delivery_method, email, remarks, app_status))
-        app_id = cur.lastrowid
-        conn.execute('''
-        INSERT INTO document_reviews (application_id,review_status,review_reasons)
-        VALUES (?,?,?)
-        ''', (app_id, "needs_review", msg))
-        conn.commit()
-        st.error(f"Auto‑check failed: {msg}. Manual administrator review required. Application Reference: {ref_id}")
-        add_notification(student_ref, f"Application {ref_id} submitted, requires manual administrator review.")
+    app_status = "auto_approved"
+    cur = conn.execute('''
+    INSERT INTO applications
+    (reference,applicant_name,student_ref,document_type,delivery_method,email,remarks,status)
+    VALUES (?,?,?,?,?,?,?,?)
+    ''', (ref_id, applicant_name, student_ref, document_type, delivery_method, email, remarks, app_status))
+    app_id = cur.lastrowid
+    conn.execute('''
+    INSERT INTO document_reviews (application_id,review_status,review_reasons)
+    VALUES (?,?,?)
+    ''', (app_id, "auto_approved", msg))
+    conn.commit()
     conn.close()
+
+    st.success(f"{msg}. Application Reference: {ref_id}")
+    add_notification(student_ref, f"Your application {ref_id} has passed auto‑check, waiting admin review.")
 
 
 st.divider()
 st.markdown("### 📋 My Application Records")
 
-# --------筛选器--------
-status_options = ["All", "Submitted", "Auto‑approved, pending manual review", "Pending manual review", "Document issued", "Application cancelled by applicant"]
+# ========== 筛选器（同步新增 Deny Application）==========
+status_options = [
+    "All",
+    "Auto‑approved, pending manual review",
+    "Approve and Release Document",
+    "Deny Application",
+    "Application cancelled by applicant"
+]
 filter_status = st.selectbox("Filter by Status", status_options)
 
 conn = get_db_conn()
@@ -171,14 +168,12 @@ all_rows = conn.execute("SELECT * FROM applications WHERE student_ref=? ORDER BY
 conn.close()
 
 status_cn = {
-    "submitted": "Submitted",
     "auto_approved": "Auto‑approved, pending manual review",
-    "needs_review": "Pending manual review",
-    "issued": "Document issued",
+    "issued": "Approve and Release Document",
+    "rejected": "Deny Application",
     "cancelled": "Application cancelled by applicant"
 }
 
-# 过滤
 display_rows = []
 for r in all_rows:
     s_text = status_cn[r["status"]]
@@ -196,7 +191,6 @@ else:
         st.write(f"Submitted At: {r['created_at']}")
         if r["remarks"]:
             st.write(f"Remarks: {r['remarks']}")
-
 
         # 模拟电子证书下载：digital投递并且状态issued
         if r["status"] == "issued" and r["delivery_method"] == "digital":

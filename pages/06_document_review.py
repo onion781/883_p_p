@@ -28,20 +28,24 @@ def add_student_notification(student_ref: str, message: str):
 st.title("Document Review Admin Panel")
 st.subheader("Administrative Service Subsystem — Staff Work Dashboard")
 
+st.divider()
+
 # ============顶部简易统计看板============
 conn_stat = get_db_conn()
 stat_all = conn_stat.execute("SELECT COUNT(*) total FROM applications").fetchone()
 stat_pending = conn_stat.execute("""
 SELECT COUNT(*) cnt FROM applications
-WHERE status IN ('auto_approved','needs_review')
+WHERE status = 'auto_approved'
 """).fetchone()
 stat_issued = conn_stat.execute("SELECT COUNT(*) cnt FROM applications WHERE status='issued'").fetchone()
+stat_rejected = conn_stat.execute("SELECT COUNT(*) cnt FROM applications WHERE status='rejected'").fetchone()
 conn_stat.close()
 
-col1, col2, col3 = st.columns(3)
+col1, col2, col3, col4 = st.columns(4)
 col1.metric("Total Applications", stat_all["total"])
 col2.metric("Pending For Review", stat_pending["cnt"])
 col3.metric("Documents Issued", stat_issued["cnt"])
+col4.metric("Rejected Applications", stat_rejected["cnt"])
 
 st.divider()
 
@@ -49,10 +53,9 @@ st.divider()
 col_a, col_b = st.columns(2)
 status_filter = col_a.selectbox("Filter by application status", [
     "All",
-    "submitted",
     "auto_approved",
-    "needs_review",
-    "issued"
+    "issued",
+    "rejected"
 ])
 search_ref = col_b.text_input("Search by Reference ID", placeholder="e.g. APP-XXXXXXX")
 
@@ -89,18 +92,18 @@ doc_map_display = {
 }
 
 status_cn = {
-    "submitted": "Submitted",
     "auto_approved": "Auto‑approved, pending manual review",
-    "needs_review": "Pending manual review",
-    "issued": "Document issued"
+    "issued": "Approve and Release Document",
+    "rejected": "Deny Application"
 }
 
 
 if not all_records:
     st.info("No matching application records. Please adjust filter or search keyword.")
 else:
-    for item in all_records:
-        st.markdown(f"""
+    for idx, item in enumerate(all_records):
+        with st.container(border=True):
+            st.markdown(f"""
 **Reference ID**: {item['reference']}
 **Applicant Name**: {item['applicant_name']}｜Student Ref: {item['student_ref']}
 **Contact Email**: {item['email']}
@@ -111,44 +114,41 @@ else:
 **Previous Review Note**: {item['review_reasons'] or 'None'}
 **Submitted At**: {item['created_at']}
 """)
+            unique_key = f"rad_{item['id']}_{idx}"
+            new_status = st.radio(
+                "Admin Review Operation",
+                options=[
+                    "issued (Approve and Release Document)",
+                    "rejected (Deny Application)"
+                ],
+                key=unique_key
+            )
+            admin_note = st.text_area("Admin Review Note (Optional)", key=f"note_{item['id']}_{idx}", height=80)
 
-        new_status = st.radio(
-            "Admin Review Operation",
-            [
-                "needs_review (mark as pending review)",
-                "issued (issue & approve document)"
-            ],
-            key=f"rad_{item['id']}"
-        )
-        admin_note = st.text_area("Admin Review Note (Optional)", key=f"note_{item['id']}", height=80)
-        if st.button("💾 Save Review Decision", key=f"btn_{item['id']}"):
-            target_status = ""
-            if new_status == "issued (issue & approve document)":
-                target_status = "issued"
-            else:
-                target_status = "needs_review"
+            if st.button("💾 Save Review Decision", key=f"btn_{item['id']}_{idx}"):
+                if new_status.startswith("issued"):
+                    target_status = "issued"
+                else:
+                    target_status = "rejected"
 
-            conn2 = get_db_conn()
-            # 更新主申请表
-            conn2.execute('''
-            UPDATE applications SET status=?, updated_at=CURRENT_TIMESTAMP WHERE id=?
-            ''', (target_status, item["id"]))
+                conn2 = get_db_conn()
+                conn2.execute('''
+                UPDATE applications SET status=?, updated_at=CURRENT_TIMESTAMP WHERE id=?
+                ''', (target_status, item["id"]))
 
-            if target_status == "needs_review":
                 conn2.execute('''
                 INSERT OR REPLACE INTO document_reviews (application_id, review_status, review_reasons)
                 VALUES (?,?,?)
                 ''', (item["id"], target_status, admin_note.strip()))
 
-            conn2.commit()
-            conn2.close()
+                conn2.commit()
+                conn2.close()
 
-            # 发送通知
-            if target_status != item["status"]:
-                note_msg = admin_note.strip() if admin_note.strip() else "No admin note"
-                msg_text = f"Application {item['reference']} status updated to: {status_cn[target_status]}. Admin note: {note_msg}"
-                add_student_notification(item["student_ref"], msg_text)
+                if target_status != item["status"]:
+                    note_msg = admin_note.strip() if admin_note.strip() else "No admin note"
+                    msg_text = f"Application {item['reference']} status updated to: {status_cn[target_status]}. Admin note: {note_msg}"
+                    add_student_notification(item["student_ref"], msg_text)
 
-            st.success(f"Successfully saved review for {item['reference']}!")
-            st.rerun()
-        st.divider()
+                st.success(f"Successfully saved review for {item['reference']}!")
+                st.rerun()
+
