@@ -1,3 +1,4 @@
+from core.ui import page_header, steps
 import streamlit as st
 import sqlite3
 from pathlib import Path
@@ -28,8 +29,7 @@ def add_student_notification(student_ref: str, message: str):
     conn.close()
 
 
-st.title("Document Review Admin Panel")
-st.subheader("Administrative Service Subsystem — Staff Work Dashboard")
+page_header('Document Review', 'Review applications, record decisions and keep students informed.', 'Administrative services')
 
 st.divider()
 
@@ -111,18 +111,24 @@ if not all_records:
     st.info("No matching application records. Please adjust filter or search keyword.")
 else:
     for idx, item in enumerate(all_records):
-        with st.container(border=True):
-            st.markdown(f"""
-**Reference ID**: {item['reference']}
-**Applicant Name**: {item['applicant_name']}｜Student Ref: {item['student_ref']}
-**Contact Email**: {item['email']}
-**Document Type**: {doc_map_display[item['document_type']]}
-**Delivery Method**: {"Digital" if item["delivery_method"]=="digital" else "Printed"}
-**Current Status**: {status_cn[item['status']]}
-**Student Remarks**: {item['remarks'] if item['remarks'] else "No special remarks"}
-**Previous Review Note**: {item['review_reasons'] or 'None'}
-**Submitted At**: {item['created_at']}
-""")
+        with st.container(border=True, key="sc_surface_review_" + str(item["id"])):
+            st.subheader(item['reference'])
+            st.caption("Submitted " + item['created_at'])
+            applicant, details = st.columns(2)
+            with applicant:
+                st.markdown("**Applicant**")
+                st.write(item['applicant_name'])
+                st.caption("Student reference: " + item['student_ref'])
+                st.write(item['email'])
+            with details:
+                st.markdown("**" + doc_map_display[item['document_type']] + "**")
+                st.write("Delivery: " + ("Digital" if item['delivery_method'] == "digital" else "Printed"))
+                st.info(status_cn[item['status']])
+            if item['remarks']:
+                st.write("**Student remarks:** " + item['remarks'])
+            if item['review_reasons']:
+                st.caption("Previous review note: " + item['review_reasons'])
+            st.divider()
             unique_key = f"rad_{item['id']}_{idx}"
             new_status = st.radio(
                 "Admin Review Operation",
@@ -130,11 +136,13 @@ else:
                     "issued (Approve and Release Document)",
                     "rejected (Deny Application)"
                 ],
-                key=unique_key
+                key=unique_key,
+                horizontal=True,
+                format_func=lambda value: value.split("(", 1)[1].rstrip(")"),
             )
             admin_note = st.text_area("Admin Review Note (Optional)", key=f"note_{item['id']}_{idx}", height=80)
 
-            if st.button("💾 Save Review Decision", key=f"btn_{item['id']}_{idx}"):
+            if st.button("Save Review Decision", key=f"btn_{item['id']}_{idx}", type="primary"):
                 if new_status.startswith("issued"):
                     target_status = "issued"
                 else:

@@ -1,3 +1,4 @@
+from core.ui import page_header, steps
 from datetime import datetime, timedelta, timezone
 
 import streamlit as st
@@ -15,16 +16,16 @@ FAULT_TYPES = {
     "Other": ["Other maintenance issue"],
 }
 
-st.title("Fault Reporting and Maintenance")
-st.caption("Facilities Services | Maintainer: Yang")
+page_header('Fault Reporting', 'Report a campus issue and manage your maintenance requests.', 'Facilities services')
 
 reports = st.session_state.setdefault("fault_reports", [])
+steps("Describe the issue", "Add location & contact", "Submit your report")
 new_report, my_reports = st.tabs(["Report a Fault", "My Reports"])
 
 with new_report:
     st.info("Tell us where the fault is and what needs repair.")
 
-    with st.container(border=True):
+    with st.container(border=True, key="sc_surface_fault"):
         st.subheader("Fault Type")
         category_column, issue_column = st.columns([1, 2])
         category = category_column.radio("Category", list(FAULT_TYPES))

@@ -39,7 +39,7 @@ PAGE_STYLES = """
   }
   .campus-qa-hero {
     color: #172e54;
-    padding: clamp(1.5rem, 5vw, 4rem) 1rem 1.5rem;
+    padding: clamp(1.5rem, 5vw, 3rem) 1rem 1.5rem;
     text-align: center;
   }
   .campus-qa-mark {

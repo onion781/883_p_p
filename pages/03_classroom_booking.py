@@ -1,3 +1,4 @@
+from core.ui import page_header, steps
 from datetime import time
 
 import streamlit as st
@@ -5,8 +6,8 @@ import streamlit as st
 from core.auth import require_login
 require_login()
 
-st.title("Room Booking")
-st.caption("Facilities Services | Maintainer: Yang")
+page_header('Room Booking', 'Find a space for your next study session, practical or meeting.', 'Facilities services')
+steps("Choose a space", "Set your time", "Submit a booking")
 
 bookings = st.session_state.setdefault("classroom_bookings", [])
 
@@ -53,7 +54,7 @@ def show_booking(room_type):
     if room_type == "Classroom":
         if message := st.session_state.pop("classroom_booking_submitted", None):
             st.success(message)
-        with st.container(border=True):
+        with st.container(border=True, key="sc_surface_availability"):
             st.subheader("Classroom Availability")
             st.caption("Choose a date and time to see which classrooms are free in this session.")
             booking_date, start_time, end_time = booking_period()

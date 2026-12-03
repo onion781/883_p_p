@@ -1,5 +1,8 @@
 
 
+from html import escape
+from core.ui import apply_theme, sidebar_navigation
+
 import hashlib
 import hmac
 import os
@@ -125,14 +128,15 @@ def logout():
 
 def render_login_form():
     """Render the sign-in form; on success store the user and rerun."""
-    streamlit.subheader("Sign In")
+    streamlit.subheader("Welcome back")
+    streamlit.caption("Sign in with your SmartCampus account to continue.")
 
     with streamlit.form("login_form"):
         username = streamlit.text_input("Username", max_chars=40)
         password = streamlit.text_input(
             "Password", type="password", max_chars=80
         )
-        submitted = streamlit.form_submit_button("Sign in")
+        submitted = streamlit.form_submit_button("Sign in", type="primary", use_container_width=True)
 
     if submitted:
         user = authenticate(username, password)
@@ -143,8 +147,8 @@ def render_login_form():
             streamlit.rerun()
 
     streamlit.caption(
-        "Prototype demo accounts: admin/admin123, "
-        "staff/staff123, student/student123."
+        "Demo accounts: admin / staff / student. "
+        "Default password: 000 (for newly created demo accounts)."
     )
 
 
@@ -154,12 +158,10 @@ def render_user_panel():
     if user is None:
         return
 
+    apply_theme()
+    sidebar_navigation(user)
     with streamlit.sidebar:
-
-        streamlit.write(f"Signed in as **{user['display_name']}**")
-        streamlit.caption(
-            f"Role: {ROLE_LABELS.get(user['role'], user['role'])}"
-        )
+        streamlit.html('<div class="sc-account"><span>Signed in</span><strong>' + escape(user['display_name']) + '</strong><small>' + escape(ROLE_LABELS.get(user['role'], user['role'])) + '</small></div>')
         if streamlit.button("Sign out", key="auth_sign_out"):
             logout()
             streamlit.rerun()
@@ -167,10 +169,12 @@ def render_user_panel():
 
 def require_login():
     """Return the signed-in user or show the login form and stop."""
+    apply_theme()
     ensure_seed_users()
 
     user = current_user()
     if user is None:
+        sidebar_navigation()
         streamlit.title("SmartCampus Sign In")
         streamlit.write(
             "Please sign in to use the SmartCampus services."

@@ -173,7 +173,7 @@
       "leaking tap"
     ],
     "page": "pages/04_fault_maintenance.py",
-    "answer": "Open the fault reporting service using Open Fault Reporting below (the page title is Fault Reporting and Maintenance), then select Report a Fault. Choose Category and Specific Issue. Enter Campus / Area, Building, Floor and Room, Student Name, Student ID, Phone or Email, and Fault Description. All these fields are required; Fault Photo (Optional) accepts JPG, JPEG or PNG. Select Submit Report, then open My Reports and expand the FR reference to view the report details and Submitted or Cancelled status. To cancel, select Cancel Report and Confirm Cancellation; Keep Report leaves it active. Reports are available in the current session only. This assistant provides guidance; it does not submit reports or show live maintenance progress."
+    "answer": "Open the fault reporting service using Open Fault Reporting below (the page title is Fault Reporting), then select Report a Fault. Choose Category and Specific Issue. Enter Campus / Area, Building, Floor and Room, Student Name, Student ID, Phone or Email, and Fault Description. All these fields are required; Fault Photo (Optional) accepts JPG, JPEG or PNG. Select Submit Report, then open My Reports and expand the FR reference to view the report details and Submitted or Cancelled status. To cancel, select Cancel Report and Confirm Cancellation; Keep Report leaves it active. Reports are available in the current session only. This assistant provides guidance; it does not submit reports or show live maintenance progress."
   },
   {
     "category": "Document applications",
@@ -216,7 +216,7 @@
       "login",
       "sign out"
     ],
-    "answer": "Sign in to SmartCampus to access its pages from the left navigation. The Campus Assistant explains courses, enrolment, learning resources, room booking, fault reporting and document applications. Use Open Room Booking for the Room Booking page, Open Fault Reporting for Fault Reporting and Maintenance, and Open Document Application for Unified Document Application. The assistant supplies service instructions and links; complete requests and check records on the service pages. Room bookings and fault reports are stored in the current session only; document applications are stored in SQLite. Document Review is restricted to staff and administrators. Use Sign out in the sidebar when finished. Course, enrolment and learning-resource descriptions in the knowledge base are fictional GCU demo data. Service instructions describe the implemented prototype."
+    "answer": "Sign in to SmartCampus to access its pages from the left navigation. The Campus Assistant explains courses, enrolment, learning resources, room booking, fault reporting and document applications. Use Open Room Booking for the Room Booking page, Open Fault Reporting for Fault Reporting, and Open Document Application for Document Application. The assistant supplies service instructions and links; complete requests and check records on the service pages. Room bookings and fault reports are stored in the current session only; document applications are stored in SQLite. Document Review is restricted to staff and administrators. Use Sign out in the sidebar when finished. Course, enrolment and learning-resource descriptions in the knowledge base are fictional GCU demo data. Service instructions describe the implemented prototype."
   },
   {
     "category": "Programming Fundamentals",

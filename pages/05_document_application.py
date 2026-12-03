@@ -1,3 +1,4 @@
+from core.ui import page_header, steps
 import streamlit as st
 import sqlite3
 from pathlib import Path
@@ -72,8 +73,9 @@ def add_notification(student_ref: str, msg: str):
 
 
 # ----------------页面主体----------------
-st.title("Unified Document Application")
-st.subheader("Administrative Service Module")
+page_header('Document Application', 'Request academic documents and follow their review status.', 'Administrative services')
+
+steps("Choose a document", "Complete your details", "Track your application")
 
 student_ref = st.session_state.get("student_ref", "stu_001")
 applicant_name_default = st.session_state.get("user_fullname", "Demo Student")
@@ -102,56 +104,57 @@ with st.expander(f"🔔 Notifications (Unread: {unread_count})"):
 
 st.divider()
 
-st.markdown("### 📝 Create New Application")
+with st.container(border=True, key="sc_document_form"):
+    st.subheader("New application")
 
-doc_map_display = {
-    "transcript": "Academic Transcript",
-    "enrolment_certificate": "Enrolment Certificate",
-    "degree_certificate": "Degree Certificate"
-}
-show_list = list(doc_map_display.values())
-select_show = st.selectbox("Select Document Type", show_list)
-reverse_map = {v: k for k, v in doc_map_display.items()}
-document_type = reverse_map[select_show]
+    doc_map_display = {
+        "transcript": "Academic Transcript",
+        "enrolment_certificate": "Enrolment Certificate",
+        "degree_certificate": "Degree Certificate"
+    }
+    show_list = list(doc_map_display.values())
+    select_show = st.selectbox("Select Document Type", show_list)
+    reverse_map = {v: k for k, v in doc_map_display.items()}
+    document_type = reverse_map[select_show]
 
-delivery_method = st.radio("Delivery Method", ["digital", "printed"],
-                           format_func=lambda x: "Digital" if x == "digital" else "Printed")
-applicant_name = st.text_input("Applicant Name", value=applicant_name_default)
-email = st.text_input("Contact Email", value=email_default)
-remarks = st.text_area("Additional Remarks (Special requirements)", placeholder="Optional, enter your special request...")
+    delivery_method = st.radio("Delivery Method", ["digital", "printed"], horizontal=True,
+                               format_func=lambda x: "Digital" if x == "digital" else "Printed")
+    applicant_name = st.text_input("Applicant Name", value=applicant_name_default)
+    email = st.text_input("Contact Email", value=email_default)
+    remarks = st.text_area("Additional Remarks (Special requirements)", placeholder="Optional, enter your special request...")
 
 
-if st.button("Submit Application"):
-    ok, msg = auto_check(document_type, applicant_name, email)
+    if st.button("Submit Application", type="primary", use_container_width=True):
+        ok, msg = auto_check(document_type, applicant_name, email)
 
-    if not ok:
-        # 校验失败：直接拦截，不入库、不发给管理员
-        st.error(f"Auto‑check failed: {msg}. Please fix the information and submit again.")
-        st.stop()
+        if not ok:
+            # 校验失败：直接拦截，不入库、不发给管理员
+            st.error(f"Auto‑check failed: {msg}. Please fix the information and submit again.")
+            st.stop()
 
-    # 只有自动校验通过，才往下走，生成申请、写入审核记录、发通知
-    ref_id = f"APP-{uuid.uuid4().hex[:8].upper()}"
-    conn = get_db_conn()
-    app_status = "auto_approved"
-    cur = conn.execute('''
-    INSERT INTO applications
-    (reference,applicant_name,student_ref,document_type,delivery_method,email,remarks,status)
-    VALUES (?,?,?,?,?,?,?,?)
-    ''', (ref_id, applicant_name, student_ref, document_type, delivery_method, email, remarks, app_status))
-    app_id = cur.lastrowid
-    conn.execute('''
-    INSERT INTO document_reviews (application_id,review_status,review_reasons)
-    VALUES (?,?,?)
-    ''', (app_id, "auto_approved", msg))
-    conn.commit()
-    conn.close()
+        # 只有自动校验通过，才往下走，生成申请、写入审核记录、发通知
+        ref_id = f"APP-{uuid.uuid4().hex[:8].upper()}"
+        conn = get_db_conn()
+        app_status = "auto_approved"
+        cur = conn.execute('''
+        INSERT INTO applications
+        (reference,applicant_name,student_ref,document_type,delivery_method,email,remarks,status)
+        VALUES (?,?,?,?,?,?,?,?)
+        ''', (ref_id, applicant_name, student_ref, document_type, delivery_method, email, remarks, app_status))
+        app_id = cur.lastrowid
+        conn.execute('''
+        INSERT INTO document_reviews (application_id,review_status,review_reasons)
+        VALUES (?,?,?)
+        ''', (app_id, "auto_approved", msg))
+        conn.commit()
+        conn.close()
 
-    st.success(f"{msg}. Application Reference: {ref_id}")
-    add_notification(student_ref, f"Your application {ref_id} has passed auto‑check, waiting admin review.")
+        st.success(f"{msg}. Application Reference: {ref_id}")
+        add_notification(student_ref, f"Your application {ref_id} has passed auto‑check, waiting admin review.")
 
 
 st.divider()
-st.markdown("### 📋 My Application Records")
+st.subheader("My Application Records")
 
 # ========== 筛选器（同步新增 Deny Application）==========
 status_options = [
@@ -200,7 +203,7 @@ else:
         if r["status"] == "issued" and r["delivery_method"] == "digital":
             mock_file_bytes = b"-----SIMULATED OFFICIAL DOCUMENT CONTENT-----"
             st.download_button(
-                label="📥 Download Simulated Digital Document",
+                label="Download Simulated Digital Document",
                 data=mock_file_bytes,
                 file_name=f"{r['reference']}_document.txt",
                 mime="text/plain",

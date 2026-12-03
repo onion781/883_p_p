@@ -1,3 +1,4 @@
+from core.ui import page_header, steps
 import json
 from pathlib import Path
 
@@ -18,8 +19,7 @@ METRICS_PATH = (
 
 init_db()
 require_roles("staff", "admin")
-st.title("Academic Warning")
-st.caption("Learning Support | Owner: Huang")
+page_header('Academic Warning', 'Review learning indicators and identify students who may need support.', 'Learning support')
 
 st.write(
     "Uses academic performance, assignment submissions, and platform activity up to day 60 of the course "
@@ -150,7 +150,7 @@ with st.form("early_warning_form"):
             step=1,
         )
 
-    submitted = st.form_submit_button("Start Academic Risk Assessment")
+    submitted = st.form_submit_button("Start Academic Risk Assessment", type="primary")
 
 if submitted:
     if len(student_ref.strip()) < 3:
